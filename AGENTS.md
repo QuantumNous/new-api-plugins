@@ -16,7 +16,7 @@
   ```
 
 - Repository rules and the canonical `CHANGELOG.md` MUST be written in English. Optional translations belong in `CHANGELOG.<locale>.md` in the same version directory. They supplement, rather than replace, the complete English changelog.
-- Changelogs MUST follow the spec's [changelog format](https://github.com/QuantumNous/new-api/blob/main/docs/plugin-api/v1.md#changelog). The `plugin` and `version` metadata MUST match the directory and `plugin.js`. The English changelog MUST list every translation in its `translations` map.
+- Changelogs MUST follow the spec's [changelog format](https://github.com/QuantumNous/new-api/blob/main/pluginkit/v1.md#changelog). The `plugin` and `version` metadata MUST match the directory and `plugin.js`. The English changelog MUST list every translation in its `translations` map.
 - Changelogs MUST describe actual changes and their required migration steps: additions, behavior changes, deprecations, removals, fixes, and security changes. Include compatibility, default-parameter, and billing impacts of those changes where applicable. Initial releases MUST describe their initial capabilities. Do not include validation or test reports, verification limits, generic upgrade instructions, or lists of unrelated unchanged behavior; put those details in commit or PR descriptions. Empty files and placeholders are not acceptable.
 - Changelogs MUST be readable by plugin users and administrators without reading the source code. Use natural sentences, one main change per bullet, and familiar feature names. Lead with what users can do or what behavior changes. Avoid literal translations, internal terminology, parameter inventories, and long sentences that combine unrelated changes. Include exact model names, paths, or fields only when they help users select a feature, call it, or upgrade correctly. Review English and translated prose for both readability and equivalent meaning.
 - Describe only actions users need to take. Omit statements such as "no price reconfiguration is required", "existing settings are unchanged", or "no action is needed" from changelogs and handoffs. If an area needs no action and has no relevant behavior change, omit it.
@@ -29,4 +29,4 @@
 
 - Every plugin has `plugins/<kind>/<key>/README.md` (English) and `README.zh-CN.md`. `README.md` lists the translation in its front matter.
 - A new version that changes channel setup, models, endpoints or billing updates both files in the same commit.
-- READMEs follow the spec's [usage guide rules](https://github.com/QuantumNous/new-api/blob/main/docs/plugin-api/v1.md#usage-guide-readme): no HTML, no images.
+- READMEs follow the spec's [usage guide rules](https://github.com/QuantumNous/new-api/blob/main/pluginkit/v1.md#usage-guide-readme): no HTML, no images.

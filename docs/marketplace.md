@@ -86,8 +86,8 @@ Directory names are organization; the compiled meta is the declaration. `tools/p
 
 The plugin API spec defines both file formats:
 
-- [Usage guide (README)](https://github.com/QuantumNous/new-api/blob/main/docs/plugin-api/v1.md#usage-guide-readme)
-- [Changelog](https://github.com/QuantumNous/new-api/blob/main/docs/plugin-api/v1.md#changelog)
+- [Usage guide (README)](https://github.com/QuantumNous/new-api/blob/main/pluginkit/v1.md#usage-guide-readme)
+- [Changelog](https://github.com/QuantumNous/new-api/blob/main/pluginkit/v1.md#changelog)
 
 This repository adds three rules:
 

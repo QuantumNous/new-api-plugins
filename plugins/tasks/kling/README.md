@@ -62,6 +62,6 @@ curl -o video.mp4 https://your-gateway.example.com/v1/videos/{task_id}/content \
 
 - Durations are whole seconds. Kling 4.0 takes 3 to 30 seconds. Kling checks the durations of the other models.
 - `mode` is `std` when the request leaves it out.
-- `size` is written as WIDTHxHEIGHT. For text to video it maps to the nearest aspect ratio: 16:9, 9:16 or 1:1, and also 21:9 on Kling 4.0. On Kling 4.0 it also sets the resolution: 720p when the shorter side is under 900 pixels, and 1080p otherwise.
+- Write `size` as WIDTHxHEIGHT. Text-to-video requests use the nearest supported aspect ratio. All models support 16:9, 9:16 and 1:1. Kling 4.0 also supports 21:9, 4:3 and 3:4. On Kling 4.0, a shorter side under 900 pixels selects 720p and a shorter side of 900 pixels or more selects 1080p.
 - An uploaded `input_reference` file is at most 10 MiB.
 - Requests with `callback_url` or `external_task_id` are refused. Poll the task instead.

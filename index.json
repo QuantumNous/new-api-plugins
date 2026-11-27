@@ -2470,7 +2470,8 @@
           "decode": "createH3Task",
           "render": "taskCreated",
           "models": [
-            "MiniMax-H3"
+            "MiniMax-H3",
+            "MiniMax-H3-Max"
           ]
         },
         {
@@ -2513,6 +2514,7 @@
         },
         "resolution": {
           "enum": [
+            "480P",
             "512P",
             "768P",
             "720P",
@@ -2698,6 +2700,85 @@
         },
         {
           "models": [
+            "MiniMax-H3-Max"
+          ],
+          "schema": {
+            "input_images": {
+              "type": "number",
+              "unit": "count",
+              "description": {
+                "en": "Input image unit price",
+                "zh": "输入图片单价"
+              }
+            },
+            "input_video_seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Input video unit price",
+                "zh": "输入视频单价"
+              }
+            },
+            "resolution": {
+              "enum": [
+                "480P",
+                "768P"
+              ],
+              "description": {
+                "en": "Output video resolution",
+                "zh": "输出视频分辨率"
+              }
+            },
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Video generation unit price",
+                "zh": "视频生成单价"
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "H3-Max 480P 5s",
+              "facts": {
+                "input_images": 0,
+                "input_video_seconds": 0,
+                "resolution": "480P",
+                "seconds": 5
+              }
+            },
+            {
+              "label": "H3-Max 768P 5s",
+              "facts": {
+                "input_images": 0,
+                "input_video_seconds": 0,
+                "resolution": "768P",
+                "seconds": 5
+              }
+            },
+            {
+              "label": "H3-Max 768P 5s · 9 images",
+              "facts": {
+                "input_images": 9,
+                "input_video_seconds": 0,
+                "resolution": "768P",
+                "seconds": 5
+              }
+            },
+            {
+              "label": "H3-Max 768P 5s · input video",
+              "facts": {
+                "input_images": 0,
+                "input_video_seconds": 15,
+                "resolution": "768P",
+                "seconds": 5
+              }
+            }
+          ]
+        },
+        {
+          "models": [
             "MiniMax-Hailuo-2.3",
             "MiniMax-Hailuo-2.3-Fast"
           ],
@@ -2842,6 +2923,7 @@
       ],
       "models": [
         "MiniMax-H3",
+        "MiniMax-H3-Max",
         "MiniMax-Hailuo-2.3",
         "MiniMax-Hailuo-2.3-Fast",
         "MiniMax-Hailuo-02",
@@ -2855,8 +2937,35 @@
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.4.0",
+      "latest": "1.5.0",
       "versions": [
+        {
+          "version": "1.5.0",
+          "path": "plugins/tasks/hailuo/1.5.0/plugin.js",
+          "sha256": "e19ca34b2382f41f289adb7ffa70dba40aae7af8688a24615f27014f54ea80b8",
+          "minApiVersion": 1,
+          "kind": "task",
+          "readme": {
+            "path": "plugins/tasks/hailuo/README.md",
+            "sha256": "88e4abf712869c574a672cbac9922c8d3e3b067c94efcaef1de16eb048ca43ec",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/hailuo/README.zh-CN.md",
+                "sha256": "4bec307cb0eb8fe7560e5c87ac0dc9d9b26d92542e7864ec96b9faf2b03f1fad"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/hailuo/1.5.0/CHANGELOG.md",
+            "sha256": "4a558b2163cd56ad702b4b876cee9abb1ff314f0265a34f70e97b73ba3861cb8",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/hailuo/1.5.0/CHANGELOG.zh-CN.md",
+                "sha256": "d376a88b7d9864be5a1af7645dc2539c382a5722cc08eb090d02b3e55e222cb4"
+              }
+            }
+          }
+        },
         {
           "version": "1.4.0",
           "path": "plugins/tasks/hailuo/1.4.0/plugin.js",
@@ -2865,11 +2974,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/hailuo/README.md",
-            "sha256": "18164561fc9877f5c81d034e3a72ddf865f0cabb0c3c6726f8d2964ae8fbf2c4",
+            "sha256": "88e4abf712869c574a672cbac9922c8d3e3b067c94efcaef1de16eb048ca43ec",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/hailuo/README.zh-CN.md",
-                "sha256": "e442aa06232181aa854b32871239054d5946d1651d770bf96a3516e8510ae15e"
+                "sha256": "4bec307cb0eb8fe7560e5c87ac0dc9d9b26d92542e7864ec96b9faf2b03f1fad"
               }
             }
           },
@@ -2892,11 +3001,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/hailuo/README.md",
-            "sha256": "18164561fc9877f5c81d034e3a72ddf865f0cabb0c3c6726f8d2964ae8fbf2c4",
+            "sha256": "88e4abf712869c574a672cbac9922c8d3e3b067c94efcaef1de16eb048ca43ec",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/hailuo/README.zh-CN.md",
-                "sha256": "e442aa06232181aa854b32871239054d5946d1651d770bf96a3516e8510ae15e"
+                "sha256": "4bec307cb0eb8fe7560e5c87ac0dc9d9b26d92542e7864ec96b9faf2b03f1fad"
               }
             }
           },
@@ -2919,11 +3028,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/hailuo/README.md",
-            "sha256": "18164561fc9877f5c81d034e3a72ddf865f0cabb0c3c6726f8d2964ae8fbf2c4",
+            "sha256": "88e4abf712869c574a672cbac9922c8d3e3b067c94efcaef1de16eb048ca43ec",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/hailuo/README.zh-CN.md",
-                "sha256": "e442aa06232181aa854b32871239054d5946d1651d770bf96a3516e8510ae15e"
+                "sha256": "4bec307cb0eb8fe7560e5c87ac0dc9d9b26d92542e7864ec96b9faf2b03f1fad"
               }
             }
           },
@@ -2946,11 +3055,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/hailuo/README.md",
-            "sha256": "18164561fc9877f5c81d034e3a72ddf865f0cabb0c3c6726f8d2964ae8fbf2c4",
+            "sha256": "88e4abf712869c574a672cbac9922c8d3e3b067c94efcaef1de16eb048ca43ec",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/hailuo/README.zh-CN.md",
-                "sha256": "e442aa06232181aa854b32871239054d5946d1651d770bf96a3516e8510ae15e"
+                "sha256": "4bec307cb0eb8fe7560e5c87ac0dc9d9b26d92542e7864ec96b9faf2b03f1fad"
               }
             }
           },
@@ -2973,11 +3082,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/hailuo/README.md",
-            "sha256": "18164561fc9877f5c81d034e3a72ddf865f0cabb0c3c6726f8d2964ae8fbf2c4",
+            "sha256": "88e4abf712869c574a672cbac9922c8d3e3b067c94efcaef1de16eb048ca43ec",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/hailuo/README.zh-CN.md",
-                "sha256": "e442aa06232181aa854b32871239054d5946d1651d770bf96a3516e8510ae15e"
+                "sha256": "4bec307cb0eb8fe7560e5c87ac0dc9d9b26d92542e7864ec96b9faf2b03f1fad"
               }
             }
           }
@@ -2990,11 +3099,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/hailuo/README.md",
-            "sha256": "18164561fc9877f5c81d034e3a72ddf865f0cabb0c3c6726f8d2964ae8fbf2c4",
+            "sha256": "88e4abf712869c574a672cbac9922c8d3e3b067c94efcaef1de16eb048ca43ec",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/hailuo/README.zh-CN.md",
-                "sha256": "e442aa06232181aa854b32871239054d5946d1651d770bf96a3516e8510ae15e"
+                "sha256": "4bec307cb0eb8fe7560e5c87ac0dc9d9b26d92542e7864ec96b9faf2b03f1fad"
               }
             }
           }
@@ -3007,11 +3116,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/hailuo/README.md",
-            "sha256": "18164561fc9877f5c81d034e3a72ddf865f0cabb0c3c6726f8d2964ae8fbf2c4",
+            "sha256": "88e4abf712869c574a672cbac9922c8d3e3b067c94efcaef1de16eb048ca43ec",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/hailuo/README.zh-CN.md",
-                "sha256": "e442aa06232181aa854b32871239054d5946d1651d770bf96a3516e8510ae15e"
+                "sha256": "4bec307cb0eb8fe7560e5c87ac0dc9d9b26d92542e7864ec96b9faf2b03f1fad"
               }
             }
           }
@@ -3589,8 +3698,35 @@
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "versions": [
+        {
+          "version": "1.2.1",
+          "path": "plugins/tasks/kling/1.2.1/plugin.js",
+          "sha256": "050cb857bea1b03141ab2053e7d963a679217f5b32af5032604f2d3ec6c72097",
+          "minApiVersion": 1,
+          "kind": "task",
+          "readme": {
+            "path": "plugins/tasks/kling/README.md",
+            "sha256": "9e750bf6d3758ed6425fab14b1aba01d0aa125500b79df4528863256845dca53",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/kling/README.zh-CN.md",
+                "sha256": "aa7354271cc043e90bc93566e76c030bf882a8757f5fbcd75ec6096569d876f7"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/kling/1.2.1/CHANGELOG.md",
+            "sha256": "df7567c41740383dc9b73a9028becdf35a0b24c4b67083d87aa4566a4b49bbd3",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/kling/1.2.1/CHANGELOG.zh-CN.md",
+                "sha256": "21a64de09e1da8d1c896955aaa83145c0b4d8363e68316fdfa0e38039a1321da"
+              }
+            }
+          }
+        },
         {
           "version": "1.2.0",
           "path": "plugins/tasks/kling/1.2.0/plugin.js",
@@ -3599,11 +3735,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/kling/README.md",
-            "sha256": "1d3e218368a45e218d5caaebf6e717a694aa6e5d486c8345f8cd361aeba7da74",
+            "sha256": "9e750bf6d3758ed6425fab14b1aba01d0aa125500b79df4528863256845dca53",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/kling/README.zh-CN.md",
-                "sha256": "cf8cbbde81f83c13d9df4b0d16c679a160c9e95668a17fcbb72adeda4c005cbf"
+                "sha256": "aa7354271cc043e90bc93566e76c030bf882a8757f5fbcd75ec6096569d876f7"
               }
             }
           },
@@ -3626,11 +3762,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/kling/README.md",
-            "sha256": "1d3e218368a45e218d5caaebf6e717a694aa6e5d486c8345f8cd361aeba7da74",
+            "sha256": "9e750bf6d3758ed6425fab14b1aba01d0aa125500b79df4528863256845dca53",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/kling/README.zh-CN.md",
-                "sha256": "cf8cbbde81f83c13d9df4b0d16c679a160c9e95668a17fcbb72adeda4c005cbf"
+                "sha256": "aa7354271cc043e90bc93566e76c030bf882a8757f5fbcd75ec6096569d876f7"
               }
             }
           },
@@ -3653,11 +3789,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/kling/README.md",
-            "sha256": "1d3e218368a45e218d5caaebf6e717a694aa6e5d486c8345f8cd361aeba7da74",
+            "sha256": "9e750bf6d3758ed6425fab14b1aba01d0aa125500b79df4528863256845dca53",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/kling/README.zh-CN.md",
-                "sha256": "cf8cbbde81f83c13d9df4b0d16c679a160c9e95668a17fcbb72adeda4c005cbf"
+                "sha256": "aa7354271cc043e90bc93566e76c030bf882a8757f5fbcd75ec6096569d876f7"
               }
             }
           },
@@ -3680,11 +3816,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/kling/README.md",
-            "sha256": "1d3e218368a45e218d5caaebf6e717a694aa6e5d486c8345f8cd361aeba7da74",
+            "sha256": "9e750bf6d3758ed6425fab14b1aba01d0aa125500b79df4528863256845dca53",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/kling/README.zh-CN.md",
-                "sha256": "cf8cbbde81f83c13d9df4b0d16c679a160c9e95668a17fcbb72adeda4c005cbf"
+                "sha256": "aa7354271cc043e90bc93566e76c030bf882a8757f5fbcd75ec6096569d876f7"
               }
             }
           }
@@ -3697,11 +3833,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/kling/README.md",
-            "sha256": "1d3e218368a45e218d5caaebf6e717a694aa6e5d486c8345f8cd361aeba7da74",
+            "sha256": "9e750bf6d3758ed6425fab14b1aba01d0aa125500b79df4528863256845dca53",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/kling/README.zh-CN.md",
-                "sha256": "cf8cbbde81f83c13d9df4b0d16c679a160c9e95668a17fcbb72adeda4c005cbf"
+                "sha256": "aa7354271cc043e90bc93566e76c030bf882a8757f5fbcd75ec6096569d876f7"
               }
             }
           }
@@ -3714,11 +3850,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/kling/README.md",
-            "sha256": "1d3e218368a45e218d5caaebf6e717a694aa6e5d486c8345f8cd361aeba7da74",
+            "sha256": "9e750bf6d3758ed6425fab14b1aba01d0aa125500b79df4528863256845dca53",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/kling/README.zh-CN.md",
-                "sha256": "cf8cbbde81f83c13d9df4b0d16c679a160c9e95668a17fcbb72adeda4c005cbf"
+                "sha256": "aa7354271cc043e90bc93566e76c030bf882a8757f5fbcd75ec6096569d876f7"
               }
             }
           }

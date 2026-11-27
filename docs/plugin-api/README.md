@@ -6,7 +6,7 @@ is currently unreleased; [`v1.schema.json`](./v1.schema.json) and
 
 ## Contract and lifecycle
 
-Every plugin exports `meta`, `buildSubmitRequest`, `parseSubmitResponse`, and
+Every task plugin exports `meta`, `buildSubmitRequest`, `parseSubmitResponse`, and
 `parseTaskResult`. A `per_task` plugin also exports `buildQueryRequest`; a
 `batch` plugin exports `buildBatchQueryRequest` and `parseBatchResult`.
 `meta.author.name` is required and `meta.author.url`, when present, must be an
@@ -51,6 +51,8 @@ generation and verification are stateless and have no expiry; after
 verification the host still loads the task, owner, and plugin needed to serve
 the artifact. Rotating `CRYPTO_SECRET` invalidates issued URLs. The `access`
 query is redacted before request logging.
+See [provider routes](./v1.md#relay-routes) for protocol converters and
+[request processing](./v1.md#request-processing-part) for hooks and [plugin scope](./v1.md#plugin-scope).
 The v1 reference also covers [model usage profiles](./v1.md#usage-profiles-by-model),
 [host capabilities](./v1.md#host-utilities-and-capabilities), and
 [immediate completion and submission streams](./v1.md#immediate-completion-and-submission-streams).
