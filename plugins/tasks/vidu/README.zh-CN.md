@@ -28,7 +28,7 @@ Vidu 原生路径接收 Vidu 自己的请求体，按 Vidu 的格式返回。这
 在 `/v1/videos` 和 `/v1/responses` 上，图片数量决定生成方式：没有图片是文生视频，一张是图生视频，两张是首尾帧，三张及以上是参考图生视频。其他 Vidu 字段放在 `metadata` 里。
 
 原生路径的任务用 `GET /ent/v2/tasks/{task_id}/creations` 轮询，视频链接在 `creations` 里。
-`/v1/videos` 的任务用 `GET /v1/videos/{task_id}` 轮询，完成后从 `GET /v1/videos/{task_id}/content` 下载。Responses 的结果里带有网关提供的视频链接。
+`/v1/videos` 的任务用 `GET /v1/videos/{task_id}` 轮询，完成后从 `GET /v1/videos/{task_id}/content` 下载。Responses 的结果里带有网关提供的视频链接。任务结果和网关下载优先使用 `creations[0].watermarked_url` 指向的水印版视频，缺少该链接时使用 `creations[0].url`。
 
 ## 计费
 

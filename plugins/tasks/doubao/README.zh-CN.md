@@ -17,7 +17,7 @@ locale: zh-CN
 
 | 接口 | 用途 | 模型 |
 | --- | --- | --- |
-| `POST /v1/videos` | 生成视频。参考图以 URL 形式放在 `images` 里，其他参考素材放在 `metadata.content` 里。`resolution`、`ratio`、`generate_audio` 等方舟字段放在 `metadata` 里。 | Seedance 模型 |
+| `POST /v1/videos` | 生成视频。单张首帧图片的 URL 放在 `input_reference` 或 `image` 里。`images` 中的图片和 `metadata.content` 中的素材或草稿优先。`resolution`、`ratio`、`generate_audio` 等方舟字段放在 `metadata` 里。 | Seedance 模型 |
 | `POST /v1/images/generations` | 生成图片，图片生成完毕后一次返回。 | Seedream 模型 |
 | `POST /v1/images/edits` | 编辑图片。参考图可以是 URL、data URL 或 multipart 上传的文件。 | Seedream 模型 |
 | `POST /v1/responses` | 通过 Responses API 生成视频或图片，支持流式、同步等待和后台三种调用方式。 | 下列全部模型 |
@@ -27,6 +27,8 @@ locale: zh-CN
 
 Seedance 模型有 `doubao-seedance-1-0-pro-250528`、`doubao-seedance-1-0-lite-t2v`、`doubao-seedance-1-0-lite-i2v`、`doubao-seedance-1-5-pro-251215`、`doubao-seedance-2-0-260128`、`doubao-seedance-2-0-fast-260128`、`doubao-seedance-2-0-mini-260615` 和 `doubao-seedance-2-5-260628`。
 Seedream 模型有 `doubao-seedream-5-5-261028`、`doubao-seedream-5-0-pro-260628`、`doubao-seedream-5-0-flash-260915`、`doubao-seedream-5-0-lite-260128`、`doubao-seedream-5-0-260128`、`doubao-seedream-4-5-251128` 和 `doubao-seedream-4-0-250828`。
+
+要在 `/v1/videos` 复用草稿，请在 `metadata.content` 数组中加入 `{"type":"draft_task","draft_task":{"id":"<gateway_task_id>"}}`，其中 `id` 填网关返回的任务 ID。请求会使用创建草稿的渠道。使用 multipart 提交时，把 `metadata` 写成 JSON 字符串。
 
 视频客户端轮询 `GET /v1/videos/{task_id}` 查看任务状态，完成后从 `GET /v1/videos/{task_id}/content` 下载视频。
 Responses 的结果里带有网关提供的视频或图片链接。后台调用的结果用 `GET /v1/responses/{response_id}` 查询。

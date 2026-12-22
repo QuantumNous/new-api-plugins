@@ -18,7 +18,7 @@ Generates videos with Doubao Seedance and images with Doubao Seedream on Volceng
 
 | Endpoint | What it does | Models |
 | --- | --- | --- |
-| `POST /v1/videos` | Creates a video. Send reference images as URLs in `images`, and other references in `metadata.content`. Ark fields such as `resolution`, `ratio` and `generate_audio` go in `metadata`. | Seedance models |
+| `POST /v1/videos` | Creates a video. Set `input_reference` or `image` to a single first-frame URL. Images in `images` and media or drafts in `metadata.content` take precedence. Ark fields such as `resolution`, `ratio` and `generate_audio` go in `metadata`. | Seedance models |
 | `POST /v1/images/generations` | Creates images and returns them when they are ready. | Seedream models |
 | `POST /v1/images/edits` | Edits images. Reference images are URLs, data URLs or multipart uploads. | Seedream models |
 | `POST /v1/responses` | Creates a video or images through the Responses API, as a stream, a blocking call or a background call. | All models below |
@@ -28,6 +28,8 @@ Generates videos with Doubao Seedance and images with Doubao Seedream on Volceng
 
 The Seedance models are `doubao-seedance-1-0-pro-250528`, `doubao-seedance-1-0-lite-t2v`, `doubao-seedance-1-0-lite-i2v`, `doubao-seedance-1-5-pro-251215`, `doubao-seedance-2-0-260128`, `doubao-seedance-2-0-fast-260128`, `doubao-seedance-2-0-mini-260615` and `doubao-seedance-2-5-260628`.
 The Seedream models are `doubao-seedream-5-5-261028`, `doubao-seedream-5-0-pro-260628`, `doubao-seedream-5-0-flash-260915`, `doubao-seedream-5-0-lite-260128`, `doubao-seedream-5-0-260128`, `doubao-seedream-4-5-251128` and `doubao-seedream-4-0-250828`.
+
+To reuse a draft on `/v1/videos`, add `{"type":"draft_task","draft_task":{"id":"<gateway_task_id>"}}` to `metadata.content`. Use the task ID returned by the gateway. The request runs on the draft's original channel. In a multipart request, send `metadata` as a JSON string.
 
 Video clients poll `GET /v1/videos/{task_id}` and download the file from `GET /v1/videos/{task_id}/content`.
 A finished Responses result contains gateway links to the video or images. Background responses are read with `GET /v1/responses/{response_id}`.

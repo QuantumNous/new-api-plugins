@@ -29,7 +29,7 @@ The Vidu paths take Vidu's own request body and return Vidu's replies. They also
 On `/v1/videos` and `/v1/responses`, the number of images picks the mode. No image means text to video, one means image to video, two mean first and last frames, and three or more mean reference images. Other Vidu fields go in `metadata`.
 
 Clients poll a Vidu path task at `GET /ent/v2/tasks/{task_id}/creations`. The video link is in `creations`.
-Clients poll a `/v1/videos` task at `GET /v1/videos/{task_id}` and download the file from `GET /v1/videos/{task_id}/content`. A finished Responses result contains a gateway link to the video.
+Clients poll a `/v1/videos` task at `GET /v1/videos/{task_id}` and download the file from `GET /v1/videos/{task_id}/content`. A finished Responses result contains a gateway link to the video. The task result and gateway download use the first creation’s `watermarked_url` when available and fall back to its `url`.
 
 ## Billing
 

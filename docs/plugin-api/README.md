@@ -51,10 +51,11 @@ generation and verification are stateless and have no expiry; after
 verification the host still loads the task, owner, and plugin needed to serve
 the artifact. Rotating `CRYPTO_SECRET` invalidates issued URLs. The `access`
 query is redacted before request logging.
-See [provider routes](./v1.md#relay-routes) for protocol converters and
+See [native reads](./v1.md#native-reads) for GET routes that create no task,
+[provider routes](./v1.md#relay-routes) for protocol converters and per-channel switches, and
 [request processing](./v1.md#request-processing-part) for hooks and [plugin scope](./v1.md#plugin-scope).
 The v1 reference also covers [model usage profiles](./v1.md#usage-profiles-by-model),
-[host capabilities](./v1.md#host-utilities-and-capabilities), and
+[host capabilities and concurrency limits](./v1.md#host-utilities-and-capabilities), and
 [immediate completion and submission streams](./v1.md#immediate-completion-and-submission-streams).
 The [upload and release guide](#upload-and-release) lists the generic task
 management endpoints.

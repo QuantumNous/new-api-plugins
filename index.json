@@ -7,16 +7,36 @@
       "name": "Alibaba Bailian",
       "icon": "Bailian.Color",
       "description": {
-        "en": "Alibaba Cloud Bailian image and video generation (Wan, Qwen-Image, Z-Image)",
-        "zh": "阿里云百炼图片与视频生成（万相、千问图像、Z-Image）"
+        "en": "Alibaba Bailian and QwenCloud image and video generation, speech transcription",
+        "zh": "阿里云百炼与 QwenCloud 图片生成、视频生成和语音转写"
       },
       "routes": [
         {
           "method": "POST",
+          "path": "/ali/api/v1/services/audio/asr/transcription",
+          "type": "submit",
+          "decode": "createTranscriptionTask",
+          "render": "taskCreated",
+          "models": [
+            "qwen-audio-3.0-asr-flash-filetrans"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/services/audio/asr/transcription",
+          "type": "submit",
+          "decode": "createTranscriptionTask",
+          "render": "taskCreated",
+          "models": [
+            "qwen-audio-3.0-asr-flash-filetrans"
+          ]
+        },
+        {
+          "method": "POST",
           "path": "/ali/api/v1/services/aigc/multimodal-generation/generation",
           "type": "submit",
-          "decode": "createImageTask",
-          "render": "imageCreated",
+          "decode": "createGenerationTask",
+          "render": "taskCreated",
           "retainResult": false,
           "models": [
             "wan2.7-image-pro",
@@ -42,15 +62,16 @@
             "qwen-image-2.0-pro-2026-06-22",
             "qwen-image-edit-plus-2025-10-30",
             "qwen-image-edit-plus-2025-12-15",
-            "qwen-image-edit-max-2026-01-16"
+            "qwen-image-edit-max-2026-01-16",
+            "qwen-audio-3.0-asr-flash"
           ]
         },
         {
           "method": "POST",
           "path": "/api/v1/services/aigc/multimodal-generation/generation",
           "type": "submit",
-          "decode": "createImageTask",
-          "render": "imageCreated",
+          "decode": "createGenerationTask",
+          "render": "taskCreated",
           "retainResult": false,
           "models": [
             "wan2.7-image-pro",
@@ -76,14 +97,15 @@
             "qwen-image-2.0-pro-2026-06-22",
             "qwen-image-edit-plus-2025-10-30",
             "qwen-image-edit-plus-2025-12-15",
-            "qwen-image-edit-max-2026-01-16"
+            "qwen-image-edit-max-2026-01-16",
+            "qwen-audio-3.0-asr-flash"
           ]
         },
         {
           "method": "POST",
           "path": "/ali/api/v1/services/aigc/image-generation/generation",
           "type": "submit",
-          "decode": "createImageTask",
+          "decode": "createGenerationTask",
           "render": "taskCreated",
           "models": [
             "wan2.7-image-pro",
@@ -96,7 +118,7 @@
           "method": "POST",
           "path": "/api/v1/services/aigc/image-generation/generation",
           "type": "submit",
-          "decode": "createImageTask",
+          "decode": "createGenerationTask",
           "render": "taskCreated",
           "models": [
             "wan2.7-image-pro",
@@ -109,7 +131,7 @@
           "method": "POST",
           "path": "/ali/api/v1/services/aigc/text2image/image-synthesis",
           "type": "submit",
-          "decode": "createImageTask",
+          "decode": "createGenerationTask",
           "render": "taskCreated",
           "models": [
             "wan2.5-t2i-preview",
@@ -124,7 +146,7 @@
           "method": "POST",
           "path": "/api/v1/services/aigc/text2image/image-synthesis",
           "type": "submit",
-          "decode": "createImageTask",
+          "decode": "createGenerationTask",
           "render": "taskCreated",
           "models": [
             "wan2.5-t2i-preview",
@@ -139,7 +161,7 @@
           "method": "POST",
           "path": "/ali/api/v1/services/aigc/image2image/image-synthesis",
           "type": "submit",
-          "decode": "createImageTask",
+          "decode": "createGenerationTask",
           "render": "taskCreated",
           "models": [
             "wan2.5-i2i-preview",
@@ -150,7 +172,7 @@
           "method": "POST",
           "path": "/api/v1/services/aigc/image2image/image-synthesis",
           "type": "submit",
-          "decode": "createImageTask",
+          "decode": "createGenerationTask",
           "render": "taskCreated",
           "models": [
             "wan2.5-i2i-preview",
@@ -162,28 +184,132 @@
           "path": "/ali/api/v1/services/aigc/video-generation/video-synthesis",
           "type": "submit",
           "decode": "createVideoTask",
-          "render": "taskCreated"
+          "render": "taskCreated",
+          "models": [
+            "wan3.0-video",
+            "wan3.0-video-prime",
+            "happywan",
+            "wan2.7-t2v",
+            "wan2.7-i2v",
+            "wan2.6-t2v",
+            "wan2.6-t2v-us",
+            "wan2.6-i2v",
+            "wan2.6-i2v-flash",
+            "wan2.6-i2v-us",
+            "wan2.5-t2v-preview",
+            "wan2.5-i2v-preview",
+            "wan2.2-t2v-plus",
+            "wan2.2-i2v-flash",
+            "wan2.2-i2v-plus",
+            "wan2.2-kf2v-flash",
+            "wan2.2-s2v",
+            "wanx2.1-t2v-plus",
+            "wanx2.1-t2v-turbo",
+            "wanx2.1-i2v-plus",
+            "wanx2.1-i2v-turbo",
+            "wan2.7-t2v-2026-04-25",
+            "wan2.7-t2v-2026-06-12",
+            "wan2.7-i2v-2026-04-25"
+          ]
         },
         {
           "method": "POST",
           "path": "/api/v1/services/aigc/video-generation/video-synthesis",
           "type": "submit",
           "decode": "createVideoTask",
-          "render": "taskCreated"
+          "render": "taskCreated",
+          "models": [
+            "wan3.0-video",
+            "wan3.0-video-prime",
+            "happywan",
+            "wan2.7-t2v",
+            "wan2.7-i2v",
+            "wan2.6-t2v",
+            "wan2.6-t2v-us",
+            "wan2.6-i2v",
+            "wan2.6-i2v-flash",
+            "wan2.6-i2v-us",
+            "wan2.5-t2v-preview",
+            "wan2.5-i2v-preview",
+            "wan2.2-t2v-plus",
+            "wan2.2-i2v-flash",
+            "wan2.2-i2v-plus",
+            "wan2.2-kf2v-flash",
+            "wan2.2-s2v",
+            "wanx2.1-t2v-plus",
+            "wanx2.1-t2v-turbo",
+            "wanx2.1-i2v-plus",
+            "wanx2.1-i2v-turbo",
+            "wan2.7-t2v-2026-04-25",
+            "wan2.7-t2v-2026-06-12",
+            "wan2.7-i2v-2026-04-25"
+          ]
         },
         {
           "method": "POST",
           "path": "/ali/api/v1/services/aigc/image2video/video-synthesis",
           "type": "submit",
           "decode": "createVideoTask",
-          "render": "taskCreated"
+          "render": "taskCreated",
+          "models": [
+            "wan3.0-video",
+            "wan3.0-video-prime",
+            "happywan",
+            "wan2.7-t2v",
+            "wan2.7-i2v",
+            "wan2.6-t2v",
+            "wan2.6-t2v-us",
+            "wan2.6-i2v",
+            "wan2.6-i2v-flash",
+            "wan2.6-i2v-us",
+            "wan2.5-t2v-preview",
+            "wan2.5-i2v-preview",
+            "wan2.2-t2v-plus",
+            "wan2.2-i2v-flash",
+            "wan2.2-i2v-plus",
+            "wan2.2-kf2v-flash",
+            "wan2.2-s2v",
+            "wanx2.1-t2v-plus",
+            "wanx2.1-t2v-turbo",
+            "wanx2.1-i2v-plus",
+            "wanx2.1-i2v-turbo",
+            "wan2.7-t2v-2026-04-25",
+            "wan2.7-t2v-2026-06-12",
+            "wan2.7-i2v-2026-04-25"
+          ]
         },
         {
           "method": "POST",
           "path": "/api/v1/services/aigc/image2video/video-synthesis",
           "type": "submit",
           "decode": "createVideoTask",
-          "render": "taskCreated"
+          "render": "taskCreated",
+          "models": [
+            "wan3.0-video",
+            "wan3.0-video-prime",
+            "happywan",
+            "wan2.7-t2v",
+            "wan2.7-i2v",
+            "wan2.6-t2v",
+            "wan2.6-t2v-us",
+            "wan2.6-i2v",
+            "wan2.6-i2v-flash",
+            "wan2.6-i2v-us",
+            "wan2.5-t2v-preview",
+            "wan2.5-i2v-preview",
+            "wan2.2-t2v-plus",
+            "wan2.2-i2v-flash",
+            "wan2.2-i2v-plus",
+            "wan2.2-kf2v-flash",
+            "wan2.2-s2v",
+            "wanx2.1-t2v-plus",
+            "wanx2.1-t2v-turbo",
+            "wanx2.1-i2v-plus",
+            "wanx2.1-i2v-turbo",
+            "wan2.7-t2v-2026-04-25",
+            "wan2.7-t2v-2026-06-12",
+            "wan2.7-i2v-2026-04-25"
+          ]
         },
         {
           "method": "GET",
@@ -203,6 +329,64 @@
       "protocols": [
         {
           "name": "openai_responses",
+          "models": [
+            "wan3.0-video",
+            "wan3.0-video-prime",
+            "happywan",
+            "wan2.7-t2v",
+            "wan2.7-i2v",
+            "wan2.6-t2v",
+            "wan2.6-t2v-us",
+            "wan2.6-i2v",
+            "wan2.6-i2v-flash",
+            "wan2.6-i2v-us",
+            "wan2.5-t2v-preview",
+            "wan2.5-i2v-preview",
+            "wan2.2-t2v-plus",
+            "wan2.2-i2v-flash",
+            "wan2.2-i2v-plus",
+            "wan2.2-kf2v-flash",
+            "wan2.2-s2v",
+            "wanx2.1-t2v-plus",
+            "wanx2.1-t2v-turbo",
+            "wanx2.1-i2v-plus",
+            "wanx2.1-i2v-turbo",
+            "wan2.7-t2v-2026-04-25",
+            "wan2.7-t2v-2026-06-12",
+            "wan2.7-i2v-2026-04-25",
+            "wan2.7-image-pro",
+            "wan2.7-image",
+            "wan2.6-image",
+            "wan2.6-t2i",
+            "wan2.5-t2i-preview",
+            "wan2.2-t2i-flash",
+            "wan2.2-t2i-plus",
+            "wanx2.1-t2i-turbo",
+            "wanx2.1-t2i-plus",
+            "wanx2.0-t2i-turbo",
+            "wan2.5-i2i-preview",
+            "wanx2.1-imageedit",
+            "qwen-image",
+            "qwen-image-plus",
+            "qwen-image-max",
+            "qwen-image-2.0",
+            "qwen-image-2.0-pro",
+            "qwen-image-3.0",
+            "qwen-image-3.0-pro",
+            "qwen-image-edit",
+            "qwen-image-edit-plus",
+            "qwen-image-edit-max",
+            "z-image-turbo",
+            "qwen-image-plus-2026-01-09",
+            "qwen-image-max-2025-12-30",
+            "qwen-image-2.0-2026-03-03",
+            "qwen-image-2.0-pro-2026-03-03",
+            "qwen-image-2.0-pro-2026-04-22",
+            "qwen-image-2.0-pro-2026-06-22",
+            "qwen-image-edit-plus-2025-10-30",
+            "qwen-image-edit-plus-2025-12-15",
+            "qwen-image-edit-max-2026-01-16"
+          ],
           "supports": [
             "stream",
             "sync",
@@ -214,6 +398,7 @@
           "models": [
             "wan3.0-video",
             "wan3.0-video-prime",
+            "happywan",
             "wan2.7-t2v",
             "wan2.7-i2v",
             "wan2.6-t2v",
@@ -476,8 +661,41 @@
         },
         {
           "models": [
+            "qwen-audio-3.0-asr-flash"
+          ],
+          "schema": {
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "maxSeconds": 300,
+              "description": {
+                "en": "Speech transcription unit price",
+                "zh": "语音转写单价"
+              }
+            }
+          }
+        },
+        {
+          "models": [
+            "qwen-audio-3.0-asr-flash-filetrans"
+          ],
+          "schema": {
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "maxSeconds": 5529600,
+              "description": {
+                "en": "Speech transcription unit price",
+                "zh": "语音转写单价"
+              }
+            }
+          }
+        },
+        {
+          "models": [
             "wan3.0-video",
             "wan3.0-video-prime",
+            "happywan",
             "wan2.5-t2v-preview",
             "wan2.5-i2v-preview",
             "wan2.2-i2v-flash",
@@ -715,6 +933,7 @@
       "models": [
         "wan3.0-video",
         "wan3.0-video-prime",
+        "happywan",
         "wan2.7-t2v",
         "wan2.7-t2v-2026-04-25",
         "wan2.7-t2v-2026-06-12",
@@ -759,6 +978,8 @@
         "qwen-image-edit-plus",
         "qwen-image-edit-max",
         "z-image-turbo",
+        "qwen-audio-3.0-asr-flash",
+        "qwen-audio-3.0-asr-flash-filetrans",
         "qwen-image-plus-2026-01-09",
         "qwen-image-max-2025-12-30",
         "qwen-image-2.0-2026-03-03",
@@ -772,8 +993,35 @@
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.5.0",
+      "latest": "1.6.0",
       "versions": [
+        {
+          "version": "1.6.0",
+          "path": "plugins/tasks/alibaba/1.6.0/plugin.js",
+          "sha256": "f6b34b4f523c5f8f763d6ceb63e4f9388bfa92332bafcaae69f904e0d7ace339",
+          "minApiVersion": 1,
+          "kind": "task",
+          "readme": {
+            "path": "plugins/tasks/alibaba/README.md",
+            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/alibaba/README.zh-CN.md",
+                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/alibaba/1.6.0/CHANGELOG.md",
+            "sha256": "bbc196c19f0e15c670ba06fdec3c8310a5378c889a2c4691c924487dc68f5e69",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/alibaba/1.6.0/CHANGELOG.zh-CN.md",
+                "sha256": "ff2c35f19602429e63d4bb791b19cca2911343e4470e41553cad354a8d6493c1"
+              }
+            }
+          }
+        },
         {
           "version": "1.5.0",
           "path": "plugins/tasks/alibaba/1.5.0/plugin.js",
@@ -782,11 +1030,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "1faf5269da869d788e6c37ee8d3b8f8304cfde0bdac15e672aa9a7826b7421a7",
+            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8d9d7cce8e988b15a4bf1a8c35ad022fe9efeac021bedd0fcea95e57187c62cf"
+                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
               }
             }
           },
@@ -809,11 +1057,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "1faf5269da869d788e6c37ee8d3b8f8304cfde0bdac15e672aa9a7826b7421a7",
+            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8d9d7cce8e988b15a4bf1a8c35ad022fe9efeac021bedd0fcea95e57187c62cf"
+                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
               }
             }
           },
@@ -836,11 +1084,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "1faf5269da869d788e6c37ee8d3b8f8304cfde0bdac15e672aa9a7826b7421a7",
+            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8d9d7cce8e988b15a4bf1a8c35ad022fe9efeac021bedd0fcea95e57187c62cf"
+                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
               }
             }
           },
@@ -863,11 +1111,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "1faf5269da869d788e6c37ee8d3b8f8304cfde0bdac15e672aa9a7826b7421a7",
+            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8d9d7cce8e988b15a4bf1a8c35ad022fe9efeac021bedd0fcea95e57187c62cf"
+                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
               }
             }
           },
@@ -890,11 +1138,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "1faf5269da869d788e6c37ee8d3b8f8304cfde0bdac15e672aa9a7826b7421a7",
+            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8d9d7cce8e988b15a4bf1a8c35ad022fe9efeac021bedd0fcea95e57187c62cf"
+                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
               }
             }
           },
@@ -917,11 +1165,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "1faf5269da869d788e6c37ee8d3b8f8304cfde0bdac15e672aa9a7826b7421a7",
+            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8d9d7cce8e988b15a4bf1a8c35ad022fe9efeac021bedd0fcea95e57187c62cf"
+                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
               }
             }
           },
@@ -944,11 +1192,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "1faf5269da869d788e6c37ee8d3b8f8304cfde0bdac15e672aa9a7826b7421a7",
+            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8d9d7cce8e988b15a4bf1a8c35ad022fe9efeac021bedd0fcea95e57187c62cf"
+                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
               }
             }
           }
@@ -961,11 +1209,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "1faf5269da869d788e6c37ee8d3b8f8304cfde0bdac15e672aa9a7826b7421a7",
+            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8d9d7cce8e988b15a4bf1a8c35ad022fe9efeac021bedd0fcea95e57187c62cf"
+                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
               }
             }
           }
@@ -978,11 +1226,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "1faf5269da869d788e6c37ee8d3b8f8304cfde0bdac15e672aa9a7826b7421a7",
+            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8d9d7cce8e988b15a4bf1a8c35ad022fe9efeac021bedd0fcea95e57187c62cf"
+                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
               }
             }
           }
@@ -995,11 +1243,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/alibaba/README.md",
-            "sha256": "1faf5269da869d788e6c37ee8d3b8f8304cfde0bdac15e672aa9a7826b7421a7",
+            "sha256": "4c8ae9e6f2518494d77f1224374456ceb2b7639887c1322be9e3386279a7cd72",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/alibaba/README.zh-CN.md",
-                "sha256": "8d9d7cce8e988b15a4bf1a8c35ad022fe9efeac021bedd0fcea95e57187c62cf"
+                "sha256": "8fa0e48978c6141d637109cc6f0476dc3e37ad50c98b25cdbca2549e330b688c"
               }
             }
           }
@@ -1974,8 +2222,35 @@
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.5.0",
+      "latest": "1.5.1",
       "versions": [
+        {
+          "version": "1.5.1",
+          "path": "plugins/tasks/doubao/1.5.1/plugin.js",
+          "sha256": "8db924578e2b6d9b36e22880d64b59fa74ab6652da65f24a763b6695698edbaf",
+          "minApiVersion": 1,
+          "kind": "task",
+          "readme": {
+            "path": "plugins/tasks/doubao/README.md",
+            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/doubao/README.zh-CN.md",
+                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/doubao/1.5.1/CHANGELOG.md",
+            "sha256": "c631c1d751217b8138844a1e342646ed1540a2d2a2aea0488502b4809d3df1ce",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/doubao/1.5.1/CHANGELOG.zh-CN.md",
+                "sha256": "09f728efe62ee05a00d80aa7c0c831100402da16614ebfa3ca1f3ca13af8fc86"
+              }
+            }
+          }
+        },
         {
           "version": "1.5.0",
           "path": "plugins/tasks/doubao/1.5.0/plugin.js",
@@ -1984,11 +2259,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "e74e72f4ef2a3ceac21b32148147dd410825ddee818abcd5996100f85c83acae",
+            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "f491bb6fbfa457f52bae40561592e41d98d70a54041e7b33e3cf905ea739b0c1"
+                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
               }
             }
           },
@@ -2011,11 +2286,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "e74e72f4ef2a3ceac21b32148147dd410825ddee818abcd5996100f85c83acae",
+            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "f491bb6fbfa457f52bae40561592e41d98d70a54041e7b33e3cf905ea739b0c1"
+                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
               }
             }
           },
@@ -2038,11 +2313,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "e74e72f4ef2a3ceac21b32148147dd410825ddee818abcd5996100f85c83acae",
+            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "f491bb6fbfa457f52bae40561592e41d98d70a54041e7b33e3cf905ea739b0c1"
+                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
               }
             }
           },
@@ -2065,11 +2340,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "e74e72f4ef2a3ceac21b32148147dd410825ddee818abcd5996100f85c83acae",
+            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "f491bb6fbfa457f52bae40561592e41d98d70a54041e7b33e3cf905ea739b0c1"
+                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
               }
             }
           },
@@ -2092,11 +2367,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "e74e72f4ef2a3ceac21b32148147dd410825ddee818abcd5996100f85c83acae",
+            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "f491bb6fbfa457f52bae40561592e41d98d70a54041e7b33e3cf905ea739b0c1"
+                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
               }
             }
           },
@@ -2119,11 +2394,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "e74e72f4ef2a3ceac21b32148147dd410825ddee818abcd5996100f85c83acae",
+            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "f491bb6fbfa457f52bae40561592e41d98d70a54041e7b33e3cf905ea739b0c1"
+                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
               }
             }
           },
@@ -2146,11 +2421,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "e74e72f4ef2a3ceac21b32148147dd410825ddee818abcd5996100f85c83acae",
+            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "f491bb6fbfa457f52bae40561592e41d98d70a54041e7b33e3cf905ea739b0c1"
+                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
               }
             }
           }
@@ -2163,11 +2438,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "e74e72f4ef2a3ceac21b32148147dd410825ddee818abcd5996100f85c83acae",
+            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "f491bb6fbfa457f52bae40561592e41d98d70a54041e7b33e3cf905ea739b0c1"
+                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
               }
             }
           }
@@ -2180,11 +2455,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "e74e72f4ef2a3ceac21b32148147dd410825ddee818abcd5996100f85c83acae",
+            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "f491bb6fbfa457f52bae40561592e41d98d70a54041e7b33e3cf905ea739b0c1"
+                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
               }
             }
           }
@@ -5083,8 +5358,35 @@
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "versions": [
+        {
+          "version": "1.2.1",
+          "path": "plugins/tasks/vidu/1.2.1/plugin.js",
+          "sha256": "55aedaea747f4da1032fafd8f38d0dfca711f4aae52c83a90f6fddf827f30c28",
+          "minApiVersion": 1,
+          "kind": "task",
+          "readme": {
+            "path": "plugins/tasks/vidu/README.md",
+            "sha256": "43fc47e79e3481ebf621d88806bc875e850864f50a4fc370d1a4a9c6a3f03d6b",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/vidu/README.zh-CN.md",
+                "sha256": "0f559ad0b6ec3631bbb68efd782319490688ba2d4a56a20e7d4ce47c4089cfa5"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/vidu/1.2.1/CHANGELOG.md",
+            "sha256": "f2ca227daf1a30f9067ef0a8c291dd8d96f4e3ec3c56ff595f4fa29dd5964018",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/vidu/1.2.1/CHANGELOG.zh-CN.md",
+                "sha256": "5a6c17db62f7bebcd7fc48f2956ca9242db1b198862d4aef9633c927a74ff449"
+              }
+            }
+          }
+        },
         {
           "version": "1.2.0",
           "path": "plugins/tasks/vidu/1.2.0/plugin.js",
@@ -5093,11 +5395,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/vidu/README.md",
-            "sha256": "2b70b479add4e2ed550ec28186a6060f401b3ccf27045c8dbc7f7210b9f340a1",
+            "sha256": "43fc47e79e3481ebf621d88806bc875e850864f50a4fc370d1a4a9c6a3f03d6b",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/vidu/README.zh-CN.md",
-                "sha256": "e680e2b92fe7afd55310843c6fa8b6165efaab3d5fa461aa3acd6c3b9dc534fb"
+                "sha256": "0f559ad0b6ec3631bbb68efd782319490688ba2d4a56a20e7d4ce47c4089cfa5"
               }
             }
           },
@@ -5120,11 +5422,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/vidu/README.md",
-            "sha256": "2b70b479add4e2ed550ec28186a6060f401b3ccf27045c8dbc7f7210b9f340a1",
+            "sha256": "43fc47e79e3481ebf621d88806bc875e850864f50a4fc370d1a4a9c6a3f03d6b",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/vidu/README.zh-CN.md",
-                "sha256": "e680e2b92fe7afd55310843c6fa8b6165efaab3d5fa461aa3acd6c3b9dc534fb"
+                "sha256": "0f559ad0b6ec3631bbb68efd782319490688ba2d4a56a20e7d4ce47c4089cfa5"
               }
             }
           },
@@ -5147,11 +5449,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/vidu/README.md",
-            "sha256": "2b70b479add4e2ed550ec28186a6060f401b3ccf27045c8dbc7f7210b9f340a1",
+            "sha256": "43fc47e79e3481ebf621d88806bc875e850864f50a4fc370d1a4a9c6a3f03d6b",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/vidu/README.zh-CN.md",
-                "sha256": "e680e2b92fe7afd55310843c6fa8b6165efaab3d5fa461aa3acd6c3b9dc534fb"
+                "sha256": "0f559ad0b6ec3631bbb68efd782319490688ba2d4a56a20e7d4ce47c4089cfa5"
               }
             }
           }
@@ -5164,11 +5466,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/vidu/README.md",
-            "sha256": "2b70b479add4e2ed550ec28186a6060f401b3ccf27045c8dbc7f7210b9f340a1",
+            "sha256": "43fc47e79e3481ebf621d88806bc875e850864f50a4fc370d1a4a9c6a3f03d6b",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/vidu/README.zh-CN.md",
-                "sha256": "e680e2b92fe7afd55310843c6fa8b6165efaab3d5fa461aa3acd6c3b9dc534fb"
+                "sha256": "0f559ad0b6ec3631bbb68efd782319490688ba2d4a56a20e7d4ce47c4089cfa5"
               }
             }
           }
@@ -5181,11 +5483,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/vidu/README.md",
-            "sha256": "2b70b479add4e2ed550ec28186a6060f401b3ccf27045c8dbc7f7210b9f340a1",
+            "sha256": "43fc47e79e3481ebf621d88806bc875e850864f50a4fc370d1a4a9c6a3f03d6b",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/vidu/README.zh-CN.md",
-                "sha256": "e680e2b92fe7afd55310843c6fa8b6165efaab3d5fa461aa3acd6c3b9dc534fb"
+                "sha256": "0f559ad0b6ec3631bbb68efd782319490688ba2d4a56a20e7d4ce47c4089cfa5"
               }
             }
           }
